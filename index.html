@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+
+
+        <div class="header">
+            <h1>🎥 Face Recognition Attendance System</h1>
+            <p>Automated Student/Employee Attendance Tracking</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('enrollment')">
+                👤 Enrollment
+            </button>
+            <button class="tab" onclick="switchTab('attendance')">
+                📸 Face Attendance
+            </button>
+            <button class="tab" onclick="switchTab('records')">
+                📋 Records
+            </button>
+            <button class="tab" onclick="switchTab('alerts')">
+                🚨 Security Alerts
+            </button>
+        </div>
+
+        <!-- Enrollment Section -->
+        <div id="enrollment" class="tab-content active">
+            <h2>Student/Employee Enrollment</h2>
+            
+            <div class="enrollment-layout">
+                <div class="form-section">
+                    <form id="enrollmentForm">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="middleInitial">Middle Initial</label>
+                            <input type="text" id="middleInitial" maxlength="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="MALE" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="FEMALE" required>
+                                    <span>Female</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" onclick="saveEnrollment()">
+                            💾 Save Enrollment
+                        </button>
+                    </form>
+
+                    <div class="enrolled-list">
+                        <h3>Enrolled (Total: <span id="totalEnrolled">0</span>)</h3>
+                        <div id="enrolledList"></div>
+                    </div>
+                </div>
+
+                <div class="camera-section">
+                    <h3>Capture Face Photo</h3>
+                    <div class="camera-container">
+                        <video id="enrollVideo" autoplay></video>
+                        <canvas id="enrollCanvas" style="display: none;"></canvas>
+                        <img id="enrollPreview" style="display: none;">
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn btn-secondary" onclick="startEnrollCamera()">
+                            📷 Start Camera
+                        </button>
+                        <button class="btn btn-success" onclick="captureEnrollFace()">
+                            📸 Capture Face
+                        </button>
+                        <button class="btn btn-danger" onclick="stopEnrollCamera()">
+                            ⏹️ Stop Camera
+                        </button>
+                    </div>
+                    <div id="enrollStatus" class="status-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Section -->
+        <div id="attendance" class="tab-content">
+            <h2>Face Recognition Attendance</h2>
+            
+            <div class="attendance-layout">
+                <div class="camera-section-large">
+                    <div class="camera-container-large">
+                        <video id="attendanceVideo" autoplay></video>
+                        <canvas id="attendanceCanvas" style="display: none;"></canvas>
+                        <div id="recognitionOverlay" class="recognition-overlay"></div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn btn-primary btn-large" onclick="startAttendanceCamera()">
+                            🎥 Start Recognition
+                        </button>
+                        <button class="btn btn-success btn-large" onclick="recognizeFace()">
+                            🔍 Take Attendance
+                        </button>
+                        <button class="btn btn-danger btn-large" onclick="stopAttendanceCamera()">
+                            ⏹️ Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <div class="attendance-info">
+                    <h3>Today's Attendance</h3>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="presentCount">0</div>
+                            <div class="stat-label">Present</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalRegistered">0</div>
+                            <div class="stat-label">Total Registered</div>
+                        </div>
+                    </div>
+                    <div id="recentAttendance" class="recent-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Records Section -->
+        <div id="records" class="tab-content">
+            <h2>Attendance Records</h2>
+            <div class="table-container">
+                <table id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div id="alerts" class="tab-content">
+            <h2>Security Alerts - Unknown Faces</h2>
+            <div id="alertsList" class="alerts-container"></div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
